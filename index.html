@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cape Town 'Day Zero' & Urban Farming Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="dashboard-header">
+        <h1>Cape Town Water Crisis & Urban Farming</h1>
+        <p class="research-question"><strong>Research Question:</strong> How did the 2018 water crisis influence the expansion of agro-ecological urban farming across different population density zones in Cape Town?</p>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Interactive Map Section -->
+        <section class="card map-section">
+            <h2>Geography & Demographics</h2>
+            <div class="map-controls">
+                <button id="btn-high-density" class="active">High Density (Informal Settlements)</button>
+                <button id="btn-low-density">Low Density (Suburbs)</button>
+            </div>
+            <div id="map-container"></div>
+        </section>
+
+        <!-- Data Comparison Section -->
+        <section class="card data-section">
+            <h2>Water Consumption Timeline</h2>
+            <div class="slider-container">
+                <label for="year-slider">Select Period: <span id="year-display">During 2018 (The Crisis)</span></label>
+                <input type="range" id="year-slider" min="0" max="2" value="1">
+                <div class="slider-labels">
+                    <span>Before (2016)</span>
+                    <span>During (2018)</span>
+                    <span>After (2020)</span>
+                </div>
+            </div>
+            <canvas id="waterChart"></canvas>
+        </section>
+
+        <!-- Agro-ecology Toolkit Section -->
+        <section class="card toolkit-section">
+            <h2>The 'Agro-ecology' Toolkit</h2>
+            <ul class="toolkit-list">
+                <li>
+                    <h3>Greywater Recycling</h3>
+                    <p>Reusing wastewater from baths, sinks, and washing machines to irrigate crops, significantly reducing reliance on municipal water sources.</p>
+                </li>
+                <li>
+                    <h3>Mulching</h3>
+                    <p>Covering soil with organic materials to retain moisture, lower soil temperature, and reduce evaporation, ensuring plants survive longer between waterings.</p>
+                </li>
+                <li>
+                    <h3>Vertical Gardening</h3>
+                    <p>Growing food upwards on trellises, walls, or stacked containers to maximize yield in high-density areas while maintaining efficient, concentrated watering zones.</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
