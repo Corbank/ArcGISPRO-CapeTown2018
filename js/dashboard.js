@@ -451,7 +451,7 @@ function buildChartData(period) {
 function updateChart(period) {
   currentPeriod = period;
   waterChart.data = buildChartData(period);
-  waterChart.update('active');
+  waterChart.update();
 
   document.querySelectorAll('.period-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.period === period);
